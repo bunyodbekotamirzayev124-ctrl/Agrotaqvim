@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="uz"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#3d6b35">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Dehqon taqvimi</title>
+<style>
+:root{--bg:#f3ead5;--card:#fbf5e6;--ink:#2b2a1f;--mut:#6d6650;--green:#3d6b35;--gold:#c8892b;--soil:#5a3b22;--line:#e0d3b2;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#15170e;--card:#21251a;--ink:#efe6cf;--mut:#a9a186;--green:#7fb36f;--gold:#e0a64a;--soil:#b88a5a;--line:#33382a;color-scheme:dark}}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.app{max-width:520px;margin:0 auto;padding:0 14px calc(28px + env(safe-area-inset-bottom,0px))}
+header{position:relative;margin:0 -14px 14px;padding:calc(26px + env(safe-area-inset-top,0px)) 20px 34px;background:linear-gradient(#f6c870,#f3ead5);overflow:hidden}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) header{background:linear-gradient(#4a3418,#15170e)}}
+header .sun{position:absolute;right:-30px;top:-40px;width:150px;height:150px;border-radius:50%;background:var(--gold);opacity:.55}
+h1{font:700 34px Georgia,serif;margin:0;position:relative;color:var(--soil)}
+header p{margin:4px 0 0;color:var(--mut);position:relative}
+.furrow{position:absolute;left:0;right:0;bottom:0;height:18px;background:repeating-linear-gradient(100deg,var(--soil) 0 10px,transparent 10px 22px);opacity:.28}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.card h3{margin:0 0 6px;font:700 18px Georgia,serif}
+#next b{font:700 28px Georgia,serif;color:var(--green)}
+.bar{display:flex;align-items:center;justify-content:space-between;margin:6px 0}
+.bar h2{margin:0;font:700 24px Georgia,serif}
+button{font:inherit;color:inherit;cursor:pointer}
+.bar button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:22px}
+.flt{display:flex;gap:8px;margin:8px 0 10px;flex-wrap:wrap}
+.flt button{padding:7px 14px;border-radius:20px;border:1px solid var(--line);background:var(--card);font-size:14px}
+.flt button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
+.wd,.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.wd div{text-align:center;font-size:12px;color:var(--mut);padding:4px 0}
+.grid button{aspect-ratio:1;border:1px solid var(--line);background:var(--card);border-radius:10px;position:relative;font-size:15px}
+.grid button.e{background:transparent;border:0;cursor:default}
+.grid button.t{outline:2px solid var(--gold)}
+.grid button.s{background:var(--green);color:#fff;border-color:var(--green)}
+.dots{position:absolute;bottom:4px;left:0;right:0;display:flex;justify-content:center;gap:3px}
+.dots i{width:6px;height:6px;border-radius:50%;background:var(--gold)}
+.dots i.w{background:var(--green)}
+.s .dots i{box-shadow:0 0 0 1px #fff}
+.ev{padding:9px 0;border-top:1px solid var(--line)}
+.ev:first-of-type{border-top:0}
+.ev b{display:block}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:10px;background:var(--gold);color:#fff;margin-right:6px}
+.tag.w{background:var(--green)}
+.mut{color:var(--mut);font-size:14px}
+footer{text-align:center;color:var(--mut);font-size:13px;margin-top:16px}
+button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+</style></head><body>
+<div class="app">
+<header><div class="sun"></div><h1>Dehqon taqvimi</h1><p>Qishloq xo‘jaligi bayramlari: O‘zbekiston va dunyo</p><div class="furrow"></div></header>
+<section id="next" class="card"></section>
+<nav class="bar"><button id="pv" aria-label="Oldingi oy">‹</button><h2 id="mt"></h2><button id="nx" aria-label="Keyingi oy">›</button></nav>
+<div class="flt" id="flt"></div>
+<div class="wd" id="wd"></div><div class="grid" id="g"></div>
+<section id="det" class="card" style="margin-top:12px"></section>
+<section id="ml" class="card"></section>
+<footer>Bepul ilova. Sanalarni rasmiy manbalardan ham tekshiring.<br><a href="privacy.html" style="color:inherit">Maxfiylik siyosati</a></footer>
+</div>
+<script>
+var MN=["Yanvar","Fevral","Mart","Aprel","May","Iyun","Iyul","Avgust","Sentyabr","Oktyabr","Noyabr","Dekabr"],WD=["Du","Se","Ch","Pa","Ju","Sh","Ya"];
+var F=[[2,10,"Jahon dukkaklilar kuni","w","BMT e’lon qilgan xalqaro kun."],[3,21,"Navro‘z","u","Bahor va yangi dehqonchilik mavsumining boshlanishi. O‘zbekistonda rasmiy bayram."],[3,21,"Xalqaro o‘rmonlar kuni","w","BMT e’lon qilgan xalqaro kun."],[3,22,"Jahon suv resurslari kuni","w","Suvni tejash va asrash kuni."],[4,22,"Yer kuni","w","Tabiat va tuproqni asrash kuni."],[5,20,"Jahon asalarilar kuni","w","Changlatuvchilar hosil uchun juda muhim."],[5,22,"Xalqaro biologik xilma-xillik kuni","w","BMT e’lon qilgan xalqaro kun."],[6,1,"Jahon sut kuni","w","Sut va chorvachilik mahsulotlari kuni."],[6,5,"Jahon atrof-muhit kuni","w","BMT e’lon qilgan xalqaro kun."],[6,17,"Cho‘llanish va qurg‘oqchilikka qarshi kurash kuni","w","BMT e’lon qilgan xalqaro kun."],[10,7,"Jahon paxta kuni","w","O‘zbekiston paxtachilik an’anasi bilan mashhur."],[10,15,"Xalqaro qishloq ayollari kuni","w","Qishloq ayollarining mehnatini e’zozlash kuni."],[10,16,"Jahon oziq-ovqat kuni","w","Oziq-ovqat xavfsizligi kuni."],[12,5,"Jahon tuproq kuni","w","Unumdor tuproqni asrash kuni."]];
+var SE={4:"Lola sayli",8:"Qovun sayli",9:"Uzum bayrami",10:"Anor bayrami"};
+var TP=["Qishki dam: urug‘lik va asbob-uskunalarni tekshiring.","Bog‘da qishki kesish va ko‘chat rejasini tuzing.","Tuproqni haydash va bahorgi ekishga tayyorlanish vaqti.","Ko‘chat o‘tqazish va ilk sabzavotlarni ekish.","Sug‘orish va begona o‘tlarga qarshi kurash.","Sug‘orishni tartibga soling, ilk hosilni yig‘ing.","Jazirama: ertalab yoki kechqurun sug‘oring.","Meva, qovun-tarvuz hosili pishadi.","Hosil yig‘im-terimi va kuzgi ekinga tayyorgarlik.","Paxta, uzum va anor yig‘imi; kuzgi shudgor.","Daraxtlarni qishga tayyorlang va oqlang.","Mavsum sarhisobi va yangi yil rejalari."];
+function nth(y,m,wd,n){var d=new Date(y,m,1);return 1+(wd-d.getDay()+7)%7+7*(n-1)}
+function evs(y){var a=F.map(function(e){return{m:e[0],d:e[1],t:e[2],s:e[3],n:e[4]}});
+ a.push({m:12,d:nth(y,11,0,2),t:"Qishloq xo‘jaligi xodimlari kuni",s:"u",n:"Qonunga ko‘ra dekabr oyining ikkinchi yakshanbasi."});
+ a.push({m:11,d:nth(y,10,4,4),t:"Shukronalik kuni (Thanksgiving)",s:"w",n:"AQShda hosil bayrami: noyabrning to‘rtinchi payshanbasi."});return a}
+var now=new Date(),Y=now.getFullYear(),M=now.getMonth(),sel=now.getDate(),flt="a";
+function ok(e){return flt==="a"||e.s===flt}
+function tag(e){return '<span class="tag '+e.s+'">'+(e.s==="u"?"O‘zbekiston":"Dunyo")+'</span>'}
+function evHTML(e){return '<div class="ev"><b>'+e.t+'</b>'+tag(e)+'<span class="mut">'+(e.d?e.d+"-"+MN[e.m-1].toLowerCase()+". ":"")+(e.n||"")+'</span></div>'}
+function render(){
+ var q=document.getElementById;document.getElementById("mt").textContent=MN[M]+" "+Y;
+ document.getElementById("flt").innerHTML=[["a","Hammasi"],["u","O‘zbekiston"],["w","Dunyo"]].map(function(f){return '<button data-f="'+f[0]+'" aria-pressed="'+(flt===f[0])+'">'+f[1]+'</button>'}).join("");
+ var all=evs(Y).filter(function(e){return e.m===M+1&&ok(e)}),by={};all.forEach(function(e){(by[e.d]=by[e.d]||[]).push(e)});
+ var first=(new Date(Y,M,1).getDay()+6)%7,dim=new Date(Y,M+1,0).getDate(),h="";
+ for(var i=0;i<first;i++)h+='<button class="e" tabindex="-1"></button>';
+ for(var d=1;d<=dim;d++){var t=(Y===now.getFullYear()&&M===now.getMonth()&&d===now.getDate()),dots=(by[d]||[]).map(function(e){return '<i class="'+e.s+'"></i>'}).join("");
+  h+='<button data-d="'+d+'" class="'+(t?"t ":"")+(d===sel?"s":"")+'">'+d+'<span class="dots">'+dots+'</span></button>'}
+ document.getElementById("g").innerHTML=h;
+ var de=by[sel]||[];document.getElementById("det").innerHTML='<h3>'+sel+"-"+MN[M].toLowerCase()+'</h3>'+(de.length?de.map(evHTML).join(""):'<span class="mut">Bu kunda bayram yo‘q. Boshqa kunni tanlang.</span>');
+ all.sort(function(a,b){return a.d-b.d});
+ var ml='<h3>'+MN[M]+' oyi</h3>'+(all.length?all.map(evHTML).join(""):'<span class="mut">Bu oyda belgilangan sana yo‘q.</span>');
+ if(SE[M+1]&&flt!=="w")ml+='<div class="ev"><b>'+SE[M+1]+'</b><span class="tag">O‘zbekiston</span><span class="mut">Mavsumiy sayil: sanasi har yili o‘zgaradi, taxminiy.</span></div>';
+ ml+='<div class="ev"><b>Oy maslahati</b><span class="mut">'+TP[M]+' (umumiy maslahat)</span></div>';
+ document.getElementById("ml").innerHTML=ml}
+function nextEv(){var t0=new Date(now.getFullYear(),now.getMonth(),now.getDate()),best=null;
+ [Y,Y+1].forEach(function(y){evs(y).forEach(function(e){var dt=new Date(y,e.m-1,e.d),df=Math.round((dt-t0)/864e5);if(df>=0&&(!best||df<best.df))best={e:e,df:df}})});
+ var n=document.getElementById("next");
+ n.innerHTML='<span class="mut">Eng yaqin bayram</span><br><b>'+(best.df===0?"Bugun!":best.df+" kun qoldi")+'</b><div>'+best.e.t+' '+tag(best.e)+'</div>'}
+document.getElementById("wd").innerHTML=WD.map(function(w){return "<div>"+w+"</div>"}).join("");
+document.getElementById("pv").onclick=function(){M--;if(M<0){M=11;Y--}sel=1;render()};
+document.getElementById("nx").onclick=function(){M++;if(M>11){M=0;Y++}sel=1;render()};
+document.getElementById("g").onclick=function(e){var b=e.target.closest("button[data-d]");if(b){sel=+b.dataset.d;render()}};
+document.getElementById("flt").onclick=function(e){var b=e.target.closest("button[data-f]");if(b){flt=b.dataset.f;render()}};
+nextEv();render();
+if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('sw.js')});
+</script></body></html>
